@@ -21,7 +21,7 @@ Kategori (boleh diubah di Admin → Tetapan):
 - **Gangsa**: di bawah 60%
 - **Bomba Cilik**: Emas jika ≥ 70% api dipadam, Perak jika ≥ 40%
 
-Roda dewasa memaparkan **11 hadiah bernombor**. Hadiah yang dimenangi dipilih daripada kategori markah peserta (asal: Emas = No. 1–3, Perak = No. 4–7, Gangsa = No. 8–11; boleh diubah di Admin → Hadiah). Jika hadiah dalam satu kategori habis, kategori lain digunakan. Jika semua hadiah habis, peserta mendapat mesej terima kasih.
+Roda dewasa memaparkan **11 hadiah bernombor**. Hadiah yang dimenangi dipilih daripada kategori markah peserta (Emas = No. 7, 9, 10, 11 · Perak = No. 3, 6, 8 · Gangsa = No. 1, 2, 4, 5; boleh diubah di Admin → Hadiah). Jika hadiah dalam satu kategori habis, kategori lain digunakan. Jika semua hadiah habis, peserta mendapat mesej terima kasih.
 
 ---
 
