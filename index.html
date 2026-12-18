@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#121b4a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Kuiz KKP ABPM Wilayah Tengah</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="latar" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  </div>
+
+  <!-- ============ SKRIN MULA ============ -->
+  <section id="s-mula" class="skrin aktif">
+    <div class="mula-atas">
+      <img id="logo-mula" class="logo-besar" src="assets/logo.png" alt="Logo Akademi Bomba">
+      <div class="lencana">Akademi Bomba dan Penyelamat Malaysia · Wilayah Tengah</div>
+      <h1 class="tajuk-besar">Hari Keselamatan<br>dan Kesihatan<br><span class="kuning">Pekerjaan</span></h1>
+    </div>
+    <div class="mula-hiasan" aria-hidden="true">
+      <div class="apung a1" data-ikon="topi"></div>
+      <div class="apung a2" data-ikon="pemadam"></div>
+      <div class="apung a3" data-ikon="kon"></div>
+      <div class="apung a4" data-ikon="hadiah"></div>
+    </div>
+    <div class="mula-bawah">
+      <div class="cip-baris">
+        <span class="cip">🎯 Kuiz KKP</span><span class="cip">🔍 Hazard Hunt</span><span class="cip">🎁 Hadiah</span>
+      </div>
+      <button id="btn-mula" class="btn btn-kuning btn-gergasi denyut">SENTUH UNTUK MULA</button>
+      <p class="kecil pudar">Jawab, cari bahaya, putar roda dan menang hadiah!</p>
+    </div>
+  </section>
+
+  <!-- ============ SKRIN NAMA ============ -->
+  <section id="s-nama" class="skrin">
+    <header class="kepala">
+      <button class="btn-kembali" data-ke="s-mula">‹ Kembali</button>
+      <img class="logo-kecil" src="assets/logo.png" alt="">
+    </header>
+    <div class="isi-tengah">
+      <h2 class="tajuk">Siapa nama anda?</h2>
+      <div id="paparan-nama" class="paparan-nama"><span id="teks-nama"></span><span class="kursor"></span></div>
+      <p class="kecil pudar">Nama anda direkodkan untuk tujuan pengurusan hadiah sahaja.</p>
+    </div>
+    <div class="bawah">
+      <div id="papan-kekunci" class="papan-kekunci"></div>
+      <button id="btn-nama-seterusnya" class="btn btn-hijau btn-penuh" disabled>SETERUSNYA ›</button>
+    </div>
+  </section>
+
+  <!-- ============ SKRIN PILIH CABARAN ============ -->
+  <section id="s-pilih" class="skrin">
+    <header class="kepala">
+      <button class="btn-kembali" data-ke="s-nama">‹ Tukar nama</button>
+      <img class="logo-kecil" src="assets/logo.png" alt="">
+    </header>
+    <div class="isi-tengah">
+      <p class="sapa">Hai, <span class="nama-peserta kuning"></span>! 👋</p>
+      <h2 class="tajuk">Pilih cabaran anda</h2>
+    </div>
+    <div class="bawah pilih-kad">
+      <button id="btn-pilih-kuiz" class="kad-cabaran kad-ungu">
+        <span class="ikon-cabaran" data-ikon="kuiz"></span>
+        <span class="kad-teks"><b>Kuiz KKP</b><small id="info-kuiz">Jawab 5 soalan keselamatan</small></span>
+        <span class="anak-panah">›</span>
+      </button>
+      <button id="btn-pilih-hazard" class="kad-cabaran kad-oren">
+        <span class="ikon-cabaran" data-ikon="kanta"></span>
+        <span class="kad-teks"><b>Hazard Hunt</b><small>Cari semua bahaya dalam gambar</small></span>
+        <span class="anak-panah">›</span>
+      </button>
+      <p class="kecil pudar tengah">Semua peserta akan memutar Roda Hadiah. Lebih tinggi markah, lebih hebat hadiahnya! 🎁</p>
+    </div>
+  </section>
+
+  <!-- ============ SKRIN KUIZ ============ -->
+  <section id="s-kuiz" class="skrin">
+    <header class="kepala">
+      <div id="kuiz-langkah" class="langkah"></div>
+      <div class="pemasa"><span data-ikon="jam"></span><b id="kuiz-masa">20</b></div>
+    </header>
+    <div class="bar-masa"><div id="kuiz-bar"></div></div>
+    <div class="isi-kuiz">
+      <div class="kad-soalan">
+        <span id="kuiz-topik" class="topik"></span>
+        <p id="kuiz-soalan" class="teks-soalan"></p>
+      </div>
+      <div id="kuiz-terangan" class="kad-terangan tersembunyi"></div>
+    </div>
+    <div class="bawah">
+      <div id="kuiz-pilihan" class="senarai-pilihan"></div>
+      <button id="btn-kuiz-seterusnya" class="btn btn-kuning btn-penuh tersembunyi">SETERUSNYA ›</button>
+    </div>
+  </section>
+
+  <!-- ============ SKRIN HAZARD HUNT ============ -->
+  <section id="s-hazard" class="skrin">
+    <header class="kepala">
+      <div class="hazard-info">
+        <b id="hazard-nama-babak">Pejabat</b>
+        <span>Dijumpai <b id="hazard-kiraan">0/6</b></span>
+      </div>
+      <div class="pemasa"><span data-ikon="jam"></span><b id="hazard-masa">90</b></div>
+    </header>
+    <div class="bar-masa"><div id="hazard-bar"></div></div>
+    <p id="hazard-arahan" class="arahan">Ketik pada setiap <b>BAHAYA</b> yang anda nampak!</p>
+    <div class="hazard-wadah">
+      <div id="hazard-gambar" class="hazard-gambar">
+        <img id="hazard-img" src="" alt="Gambar tempat kerja">
+        <div id="hazard-penanda"></div>
+      </div>
+    </div>
+    <div class="bawah hazard-bawah">
+      <div id="hazard-toast" class="hazard-toast"></div>
+      <button id="btn-hazard-tamat" class="btn btn-gelap">SAYA SUDAH SELESAI</button>
+    </div>
+  </section>
+
+  <!-- ============ SKRIN KEPUTUSAN ============ -->
+  <section id="s-keputusan" class="skrin">
+    <div class="isi-tengah keputusan">
+      <p class="sapa">Syabas, <span class="nama-peserta kuning"></span>!</p>
+      <div id="pingat" class="pingat"><span id="pingat-label">EMAS</span></div>
+      <div class="skor"><span id="skor-nilai">5/5</span><small id="skor-label">jawapan betul</small></div>
+      <p id="keputusan-mesej" class="mesej"></p>
+    </div>
+    <div class="bawah">
+      <button id="btn-ke-roda" class="btn btn-kuning btn-gergasi denyut">🎡 PUTAR RODA HADIAH</button>
+    </div>
+  </section>
+
+  <!-- ============ SKRIN RODA ============ -->
+  <section id="s-roda" class="skrin">
+    <div class="isi-tengah">
+      <p class="lencana" id="roda-kategori">Roda Hadiah · Kategori Emas</p>
+      <h2 class="tajuk">Putar &amp; Menang!</h2>
+    </div>
+    <div class="roda-wadah">
+      <div class="penunjuk"></div>
+      <canvas id="roda" width="1000" height="1000"></canvas>
+      <div class="hab"><img src="assets/logo.png" alt=""></div>
+    </div>
+    <div class="bawah">
+      <button id="btn-putar" class="btn btn-merah btn-gergasi denyut">PUTAR!</button>
+    </div>
+  </section>
+
+  <!-- ============ HADIAH (overlay) ============ -->
+  <div id="o-hadiah" class="overlay tersembunyi">
+    <div class="kad-hadiah">
+      <div class="sinar"></div>
+      <h2 class="tahniah">TAHNIAH!</h2>
+      <p class="nama-peserta kuning besar"></p>
+      <p class="kecil">Anda memenangi</p>
+      <img id="hadiah-img" src="" alt="">
+      <p id="hadiah-nama" class="hadiah-nama"></p>
+      <p class="terima-kasih">Terima kasih kerana menyertai! 🙏</p>
+      <p class="kecil pudar">Sila tuntut hadiah anda di kaunter urus setia.</p>
+      <div class="dua-btn">
+        <button id="btn-cabaran-lain" class="btn btn-ungu">CUBA CABARAN LAIN</button>
+        <button id="btn-selesai" class="btn btn-hijau">SELESAI</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ AMARAN IDLE ============ -->
+  <div id="o-idle" class="overlay tersembunyi">
+    <div class="kad-kecil">
+      <h2>Masih di sana? 👀</h2>
+      <p>Kembali ke skrin utama dalam <b id="idle-kira">10</b> saat</p>
+      <button id="btn-idle-teruskan" class="btn btn-kuning btn-penuh">YA, TERUSKAN</button>
+    </div>
+  </div>
+
+  <!-- ============ PIN ADMIN ============ -->
+  <div id="o-pin" class="overlay tersembunyi">
+    <div class="kad-kecil">
+      <h2>🔒 Admin</h2>
+      <div id="pin-paparan" class="pin-paparan"></div>
+      <div id="pin-pad" class="pin-pad"></div>
+      <button id="btn-pin-batal" class="btn btn-gelap btn-penuh">BATAL</button>
+    </div>
+  </div>
+
+  <!-- ============ ADMIN ============ -->
+  <section id="s-admin" class="skrin admin">
+    <header class="admin-kepala">
+      <h2>⚙️ Panel Admin</h2>
+      <button id="btn-admin-keluar" class="btn btn-merah btn-kecil">KELUAR</button>
+    </header>
+    <nav class="tab-baris">
+      <button class="tab aktif" data-tab="t-rekod">Rekod</button>
+      <button class="tab" data-tab="t-hadiah">Hadiah</button>
+      <button class="tab" data-tab="t-tetapan">Tetapan</button>
+      <button class="tab" data-tab="t-koordinat">Koordinat</button>
+    </nav>
+    <div class="admin-isi">
+      <div id="t-rekod" class="tab-isi aktif"></div>
+      <div id="t-hadiah" class="tab-isi"></div>
+      <div id="t-tetapan" class="tab-isi"></div>
+      <div id="t-koordinat" class="tab-isi"></div>
+    </div>
+  </section>
+
+  <div id="mesej-ringkas" class="mesej-ringkas"></div>
+  <canvas id="konfeti"></canvas>
+
+  <script src="js/data-soalan.js"></script>
+  <script src="js/data-hazard.js"></script>
+  <script src="js/data-hadiah.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
