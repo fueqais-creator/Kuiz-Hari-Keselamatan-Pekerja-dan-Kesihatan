@@ -1,13 +1,13 @@
 /* Service worker: simpan semua fail supaya app berjalan TANPA internet.
    Tukar VERSI setiap kali fail dikemas kini supaya kiosk memuat turun versi baharu. */
-var VERSI = "kkp-v7";
+var VERSI = "kkp-v8";
 var FAIL = [
   "./", "./index.html", "./manifest.webmanifest",
   "./css/style.css",
   "./js/app.js", "./js/data-soalan.js", "./js/data-soalan-kanak.js", "./js/data-hazard.js", "./js/data-hadiah.js",
   "./assets/logo.png", "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/fonts/fredoka-latin-500-normal.woff2", "./assets/fonts/fredoka-latin-600-normal.woff2", "./assets/fonts/fredoka-latin-700-normal.woff2",
-  "./assets/hazard/pejabat.svg", "./assets/hazard/stor.svg",
+  "./assets/hazard/pejabat.svg", "./assets/hazard/stor.svg", "./assets/hazard/pembinaan.svg", "./assets/hazard/dapur.svg", "./assets/hazard/bengkel.svg",
   "./assets/hadiah/hadiah-1.webp", "./assets/hadiah/hadiah-2.webp", "./assets/hadiah/hadiah-3.webp", "./assets/hadiah/hadiah-4.webp", "./assets/hadiah/hadiah-5.webp", "./assets/hadiah/hadiah-6.webp", "./assets/hadiah/hadiah-7.webp", "./assets/hadiah/hadiah-8.webp", "./assets/hadiah/hadiah-9.webp", "./assets/hadiah/hadiah-10.webp", "./assets/hadiah/hadiah-11.webp"
 ];
 

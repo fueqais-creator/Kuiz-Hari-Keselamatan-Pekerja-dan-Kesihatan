@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+<defs><linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ecae6"/><stop offset="1" stop-color="#d7f0fa"/></linearGradient></defs>
+<rect width="900" height="800" fill="url(#langit)"/>
+<circle cx="120" cy="110" r="55" fill="#ffd166"/>
+<rect y="800" width="900" height="400" fill="#c9a66b"/><g fill="#b08850"><circle cx="300" cy="900" r="6"/><circle cx="520" cy="950" r="5"/><circle cx="820" cy="900" r="7"/><circle cx="90" cy="1170" r="6"/><circle cx="480" cy="1160" r="5"/></g>
+<g fill="#adb5bd"><rect x="490" y="110" width="26" height="690"/><rect x="690" y="110" width="26" height="690"/><rect x="860" y="110" width="26" height="690"/></g>
+<rect x="480" y="380" width="420" height="30" fill="#8d99ae"/><rect x="480" y="100" width="420" height="24" fill="#8d99ae"/><rect x="480" y="640" width="420" height="26" fill="#8d99ae"/>
+<g stroke="#e63946" stroke-width="6"><line x1="490" y1="625" x2="900" y2="625"/></g><g fill="#e63946"><rect x="560" y="600" width="8" height="40"/><rect x="780" y="600" width="8" height="40"/></g>
+<!-- HAZARD: kerja di tempat tinggi tanpa abah-abah -->
+<path d="M785 268 L780 370 M815 268 L820 370" stroke="#264653" stroke-width="22" stroke-linecap="round"/>
+<ellipse cx="776" cy="378" rx="20" ry="9" fill="#212529"/><ellipse cx="824" cy="378" rx="20" ry="9" fill="#212529"/>
+<rect x="760" y="146" width="80" height="132" rx="20" fill="#3a86ff"/>
+<rect x="760" y="188" width="80" height="12" fill="#ffd60a"/><rect x="760" y="228" width="80" height="12" fill="#ffd60a"/>
+<path d="M764 162 L720 228 M836 162 L770 228" stroke="#3a86ff" stroke-width="18" stroke-linecap="round"/>
+<rect x="791" y="132" width="18" height="18" fill="#e0ac69"/>
+<circle cx="800" cy="108" r="32" fill="#e0ac69"/>
+<circle cx="789" cy="106" r="4" fill="#212529"/><circle cx="811" cy="106" r="4" fill="#212529"/>
+<path d="M790 122 Q800 128 810 122" stroke="#212529" stroke-width="3" fill="none"/>
+<path d="M764 98 A36 36 0 0 1 836 98 Z" fill="#ffd60a"/><rect x="756" y="94" width="88" height="9" rx="4" fill="#ffd60a"/>
+
+<path d="M760 140 L740 210" stroke="#6c757d" stroke-width="10" stroke-linecap="round"/>
+<!-- HAZARD: perancah tidak lengkap / senget -->
+<g transform="rotate(4 190 800)" stroke="#495057" stroke-width="12" stroke-linecap="round"><line x1="70" y1="300" x2="70" y2="800"/><line x1="310" y1="300" x2="310" y2="800"/><line x1="70" y1="420" x2="310" y2="420"/><line x1="70" y1="560" x2="310" y2="560"/><line x1="70" y1="700" x2="310" y2="700"/><line x1="70" y1="700" x2="310" y2="560"/></g>
+<g transform="rotate(4 190 800)"><rect x="60" y="408" width="260" height="16" fill="#bc6c25"/><rect x="60" y="688" width="140" height="16" fill="#bc6c25"/><rect x="230" y="688" width="90" height="16" fill="#bc6c25" transform="rotate(18 230 696)"/></g>
+<!-- HAZARD: beban tergantung di atas pekerja -->
+<path d="M420 0 L420 420" stroke="#343a40" stroke-width="5"/><path d="M420 420 q-14 0 -14 16 q0 14 14 14" stroke="#343a40" stroke-width="7" fill="none"/>
+<path d="M420 448 L350 500 M420 448 L490 500" stroke="#343a40" stroke-width="4"/>
+<g fill="#b5651d" stroke="#7f4f24" stroke-width="3"><rect x="340" y="500" width="40" height="28"/><rect x="380" y="500" width="40" height="28"/><rect x="420" y="500" width="40" height="28"/><rect x="460" y="500" width="40" height="28"/><rect x="350" y="528" width="40" height="28"/><rect x="390" y="528" width="40" height="28"/><rect x="430" y="528" width="40" height="28"/><rect x="470" y="528" width="26" height="28"/></g>
+<rect x="336" y="556" width="168" height="14" fill="#6f4518"/>
+<path d="M400 850 L395 952 M430 850 L435 952" stroke="#264653" stroke-width="22" stroke-linecap="round"/>
+<ellipse cx="391" cy="960" rx="20" ry="9" fill="#212529"/><ellipse cx="439" cy="960" rx="20" ry="9" fill="#212529"/>
+<rect x="375" y="728" width="80" height="132" rx="20" fill="#fb8500"/>
+<rect x="375" y="770" width="80" height="12" fill="#ffd60a"/><rect x="375" y="810" width="80" height="12" fill="#ffd60a"/>
+<path d="M379 744 L359 840 M451 744 L471 840" stroke="#fb8500" stroke-width="18" stroke-linecap="round"/>
+<rect x="406" y="714" width="18" height="18" fill="#e0ac69"/>
+<circle cx="415" cy="690" r="32" fill="#e0ac69"/>
+<circle cx="404" cy="688" r="4" fill="#212529"/><circle cx="426" cy="688" r="4" fill="#212529"/>
+<path d="M405 704 Q415 710 425 704" stroke="#212529" stroke-width="3" fill="none"/>
+<path d="M379 680 A36 36 0 0 1 451 680 Z" fill="#ffd60a"/><rect x="371" y="676" width="88" height="9" rx="4" fill="#ffd60a"/>
+
+<!-- HAZARD: tiada topi keselamatan -->
+<path d="M605 900 L600 1002 M635 900 L640 1002" stroke="#264653" stroke-width="22" stroke-linecap="round"/>
+<ellipse cx="596" cy="1010" rx="20" ry="9" fill="#212529"/><ellipse cx="644" cy="1010" rx="20" ry="9" fill="#212529"/>
+<rect x="580" y="778" width="80" height="132" rx="20" fill="#fb8500"/>
+<rect x="580" y="820" width="80" height="12" fill="#ffd60a"/><rect x="580" y="860" width="80" height="12" fill="#ffd60a"/>
+<path d="M584 794 L564 890 M656 794 L676 890" stroke="#fb8500" stroke-width="18" stroke-linecap="round"/>
+<rect x="611" y="764" width="18" height="18" fill="#e0ac69"/>
+<circle cx="620" cy="740" r="32" fill="#e0ac69"/>
+<circle cx="609" cy="738" r="4" fill="#212529"/><circle cx="631" cy="738" r="4" fill="#212529"/>
+<path d="M610 754 Q620 760 630 754" stroke="#212529" stroke-width="3" fill="none"/>
+<path d="M588 734 Q590 700 620 706 Q650 700 652 734 Q630 718 588 734 Z" fill="#212529"/>
+
+<path d="M840 960 L870 960 L890 1030 L820 1030 Z" fill="#fb8500"/><rect x="826" y="985" width="58" height="12" fill="#fff"/><rect x="808" y="1030" width="94" height="10" fill="#fb8500"/>
+<!-- HAZARD: lubang tanpa penutup / pagar -->
+<ellipse cx="170" cy="1070" rx="130" ry="50" fill="#3d2b1f"/><ellipse cx="170" cy="1078" rx="110" ry="36" fill="#1b130e"/>
+<rect x="250" y="1110" width="80" height="12" fill="#bc6c25" transform="rotate(-10 290 1116)"/>
+<!-- HAZARD: kabel elektrik dalam lopak air -->
+<ellipse cx="710" cy="1110" rx="160" ry="48" fill="#4cc9f0" opacity=".75"/><ellipse cx="660" cy="1100" rx="50" ry="10" fill="#fff" opacity=".5"/>
+<path d="M900 1050 C820 1060 780 1140 700 1110 S600 1090 560 1130" stroke="#212529" stroke-width="9" fill="none"/>
+<rect x="660" y="1092" width="60" height="34" rx="6" fill="#e63946"/><circle cx="680" cy="1109" r="5" fill="#212529"/><circle cx="700" cy="1109" r="5" fill="#212529"/>
+<path d="M640 1072 l10 -16 l6 12 l10 -18" stroke="#ffd60a" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>

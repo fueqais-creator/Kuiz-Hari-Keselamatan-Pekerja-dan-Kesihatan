@@ -9,4 +9,4 @@ Aplikasi kiosk skrin sentuh (offline) untuk **Hari Keselamatan dan Kesihatan Pek
 
 Panduan pemasangan dan penggunaan: **[PANDUAN.md](PANDUAN.md)**
 
-> Gambar Hazard Hunt dan hadiah dalam versi ini ialah **contoh** dan akan diganti dengan bahan sebenar.
+> Hazard Hunt mempunyai 5 babak bergambar kartun. Gambar hadiah ialah gambar sebenar.

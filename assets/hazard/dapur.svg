@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+<rect width="900" height="700" fill="#fefae0"/>
+<g stroke="#e9edc9" stroke-width="3"><line x1="0" y1="60" x2="900" y2="60"/><line x1="0" y1="140" x2="900" y2="140"/><line x1="0" y1="220" x2="900" y2="220"/><line x1="0" y1="300" x2="900" y2="300"/><line x1="0" y1="380" x2="900" y2="380"/><line x1="0" y1="460" x2="900" y2="460"/><line x1="0" y1="540" x2="900" y2="540"/><line x1="0" y1="620" x2="900" y2="620"/><line x1="0" y1="0" x2="0" y2="700"/><line x1="90" y1="0" x2="90" y2="700"/><line x1="180" y1="0" x2="180" y2="700"/><line x1="270" y1="0" x2="270" y2="700"/><line x1="360" y1="0" x2="360" y2="700"/><line x1="450" y1="0" x2="450" y2="700"/><line x1="540" y1="0" x2="540" y2="700"/><line x1="630" y1="0" x2="630" y2="700"/><line x1="720" y1="0" x2="720" y2="700"/><line x1="810" y1="0" x2="810" y2="700"/></g>
+<rect y="700" width="900" height="500" fill="#cdd5dd"/><g stroke="#b8c1ca" stroke-width="3"><line x1="0" y1="800" x2="900" y2="800"/><line x1="0" y1="920" x2="900" y2="920"/><line x1="0" y1="1060" x2="900" y2="1060"/></g>
+<rect x="0" y="560" width="900" height="30" fill="#6d597a"/><rect x="0" y="590" width="900" height="130" fill="#b56576"/><g stroke="#6d597a" stroke-width="4"><line x1="300" y1="590" x2="300" y2="720"/><line x1="600" y1="590" x2="600" y2="720"/></g>
+<path d="M70 180 L290 180 L320 290 L40 290 Z" fill="#adb5bd"/><rect x="140" y="60" width="80" height="120" fill="#ced4da"/>
+<!-- HAZARD: kuali minyak tanpa pengawasan -->
+<rect x="50" y="520" width="250" height="40" rx="6" fill="#343a40"/><circle cx="110" cy="540" r="8" fill="#adb5bd"/><circle cx="240" cy="540" r="8" fill="#adb5bd"/>
+<path d="M110 520 q10 -26 30 0 q10 -30 30 0 q10 -26 30 0" fill="#fb8500"/>
+<path d="M80 500 Q175 540 270 500 Z" fill="#495057"/><rect x="270" y="494" width="90" height="12" rx="6" fill="#212529"/>
+<path d="M120 495 q-30 -60 10 -110 q-10 50 30 70 q0 -60 40 -90 q-10 60 30 80 q20 -40 10 -70 q50 50 20 120 Z" fill="#f77f00"/><path d="M150 495 q-10 -40 20 -60 q0 30 20 40 q10 -30 30 -40 q0 50 -10 60 Z" fill="#ffd60a"/>
+<path d="M200 380 q-20 -40 10 -80 q30 -40 0 -80" stroke="#6c757d" stroke-width="14" fill="none" opacity=".5" stroke-linecap="round"/>
+<!-- HAZARD: tong gas terlalu dekat dapur -->
+<rect x="320" y="740" width="110" height="170" rx="40" fill="#e63946"/><rect x="350" y="712" width="50" height="34" rx="8" fill="#adb5bd"/><rect x="330" y="790" width="90" height="14" fill="#fff" opacity=".6"/>
+<path d="M375 712 C375 650 300 640 280 560" stroke="#212529" stroke-width="8" fill="none"/>
+<!-- HAZARD: pisau di hujung meja -->
+<g transform="rotate(-8 500 560)"><path d="M440 556 L540 548 L545 560 L440 566 Z" fill="#dee2e6" stroke="#868e96" stroke-width="2"/><rect x="540" y="548" width="54" height="16" rx="6" fill="#212529"/></g>
+<rect x="640" y="530" width="210" height="36" rx="8" fill="#adb5bd"/><path d="M745 530 L745 440 Q745 420 765 420 L790 420" stroke="#868e96" stroke-width="12" fill="none"/>
+<path d="M780 432 q4 20 0 40 q-4 10 4 20" stroke="#4cc9f0" stroke-width="6" fill="none"/>
+<!-- HAZARD: soket berlebihan dekat sinki -->
+<rect x="610" y="380" width="80" height="80" rx="8" fill="#fff" stroke="#adb5bd" stroke-width="4"/>
+<g fill="#212529"><rect x="590" y="400" width="34" height="22" rx="4"/><rect x="640" y="388" width="22" height="34" rx="4"/><rect x="666" y="408" width="34" height="22" rx="4"/><rect x="630" y="430" width="30" height="24" rx="4"/></g>
+<path d="M600 422 C560 470 560 520 580 540 M650 422 C640 480 690 500 700 530 M690 430 C730 470 700 520 720 530 M645 454 C620 500 610 520 620 540" stroke="#212529" stroke-width="5" fill="none"/>
+<path d="M700 370 l12 -18 l4 14 l12 -18" stroke="#ffd60a" stroke-width="6" fill="none" stroke-linecap="round"/>
+<!-- HAZARD: alat pemadam api dihalang -->
+<rect x="790" y="760" width="60" height="140" rx="22" fill="#d00000"/><rect x="800" y="736" width="40" height="28" fill="#212529"/><rect x="800" y="800" width="40" height="40" fill="#fff" opacity=".8"/>
+<rect x="700" y="820" width="140" height="110" fill="#d4a373" stroke="#9c6644" stroke-width="3"/><rect x="750" y="860" width="130" height="80" fill="#c08552" stroke="#9c6644" stroke-width="3"/><rect x="700" y="930" width="190" height="60" fill="#d4a373" stroke="#9c6644" stroke-width="3"/>
+<!-- HAZARD: lantai basah tanpa papan tanda -->
+<ellipse cx="420" cy="1090" rx="170" ry="44" fill="#90e0ef" opacity=".85"/><ellipse cx="370" cy="1080" rx="60" ry="10" fill="#fff" opacity=".6"/><ellipse cx="560" cy="1120" rx="40" ry="12" fill="#90e0ef" opacity=".85"/>
+<rect x="560" y="1030" width="90" height="70" rx="10" fill="#4361ee"/><path d="M560 1040 L540 1000 M650 1040 L670 1000" stroke="#adb5bd" stroke-width="6"/><path d="M600 1030 L640 930" stroke="#bc6c25" stroke-width="10"/>
+</svg>
