@@ -684,7 +684,7 @@
         ctx.restore();
         // nama hadiah
         ctx.fillStyle = "#fff"; ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = saiz * 0.008;
-        var nm = roda.segmen[i].nama, pendek = nm.length <= 3;
+        var nm = String(roda.segmen[i].no || roda.segmen[i].nama), pendek = nm.length <= 3;
         var fs = Math.round(saiz * (pendek ? 0.075 : n > 8 ? 0.032 : 0.038)), ruang = R * 0.36;
         ctx.font = "700 " + fs + "px Fredoka, Arial, sans-serif";
         while (ctx.measureText(nm).width > ruang && fs > saiz * 0.018) { fs--; ctx.font = "700 " + fs + "px Fredoka, Arial, sans-serif"; }
@@ -747,7 +747,7 @@
     requestAnimationFrame(langkah);
   });
 
-  function namaPenuh(h) { return /^\d+$/.test(String(h.nama).trim()) ? "Hadiah No. " + h.nama : h.nama; }
+  function namaPenuh(h) { return h.no ? "No. " + h.no + " - " + h.nama : h.nama; }
 
   function kemaskiniRekodHadiah(namaHadiah) {
     var r = rekod.filter(function (x) { return x.id === sesi.rekodId; })[0];
@@ -758,7 +758,8 @@
     var o = $("#o-hadiah");
     if (h) {
       $("#hadiah-img").src = h.gambar; $("#hadiah-img").style.display = "";
-      $("#hadiah-nama").textContent = namaPenuh(h);
+      $("#hadiah-nama").textContent = h.nama;
+      $("#hadiah-no").textContent = h.no ? "Hadiah No. " + h.no : "";
       $(".tahniah", o).textContent = "TAHNIAH!";
     } else {
       $("#hadiah-img").style.display = "none";
@@ -943,7 +944,7 @@
   function tabHadiah() {
     var el = $("#t-hadiah");
     function barisH(h, i) {
-      return '<tr data-i="' + i + '"><td><img src="' + esc(h.gambar) + '" alt=""></td>' +
+      return '<tr data-i="' + i + '"><td>' + (h.no ? "<b>" + h.no + "</b> " : "") + '<img src="' + esc(h.gambar) + '" alt=""></td>' +
         '<td><input class="h-nama" value="' + esc(h.nama) + '"></td>' +
         '<td><select class="h-kat"><option value="emas"' + (h.kategori === "emas" ? " selected" : "") + '>Emas</option><option value="perak"' + (h.kategori === "perak" ? " selected" : "") + '>Perak</option><option value="gangsa"' + (h.kategori === "gangsa" ? " selected" : "") + ">Gangsa</option></select></td>" +
         '<td><div class="stok-kawal"><button class="h-tolak">−</button><input class="h-stok" type="number" min="0" value="' + Number(h.stok) + '"><button class="h-tambah">+</button></div></td></tr>';
