@@ -1,6 +1,6 @@
 /* Service worker: simpan semua fail supaya app berjalan TANPA internet.
    Tukar VERSI setiap kali fail dikemas kini supaya kiosk memuat turun versi baharu. */
-var VERSI = "kkp-v8";
+var VERSI = "kkp-v9";
 var FAIL = [
   "./", "./index.html", "./manifest.webmanifest",
   "./css/style.css",

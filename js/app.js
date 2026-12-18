@@ -177,8 +177,11 @@
   }, true);
   $("#btn-idle-teruskan").addEventListener("click", setIdle);
 
-  // Halang menu tekan-lama / zum
-  document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  // Halang menu tekan-lama / zum (kecuali di halaman Admin: perlu untuk Copy/Paste)
+  document.addEventListener("contextmenu", function (e) {
+    if (e.target && e.target.closest && e.target.closest("#s-admin")) return;
+    e.preventDefault();
+  });
   document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 
   // ---------------------------------------------------------
@@ -1014,7 +1017,8 @@
       medan("namaPeranti", "Nama peranti (untuk rekod)", "text") +
       medan("pin", "PIN Admin", "text", "Tukar daripada 1234 sebelum acara") +
       "<h3>Google Sheets</h3>" +
-      medan("sheetsUrl", "Pautan Web App (Apps Script)", "url", "Bermula dengan https://script.google.com/macros/s/...") +
+      medan("sheetsUrl", "Pautan Web App (Apps Script)", "url", "Bermula dengan https://script.google.com/macros/s/... Tekan lama untuk Paste, atau guna butang 📋 Tampal.") +
+      '<div class="admin-btn-baris"><button id="a-t-tampal" class="btn btn-ungu">📋 Tampal pautan</button><button id="a-t-kosong" class="btn btn-merah">✖ Kosongkan</button></div>' +
       '<div class="admin-btn-baris"><button id="a-t-simpan" class="btn btn-hijau">💾 Simpan tetapan</button><button id="a-t-uji" class="btn btn-kuning">🔌 Uji sambungan</button><button id="a-t-muat" class="btn btn-ungu">⟳ Muat semula app</button></div>';
     $("#a-t-simpan").addEventListener("click", function () {
       $$("[data-k]", el).forEach(function (inp) {
@@ -1030,6 +1034,17 @@
       tetapan.masaApi = Math.max(15, tetapan.masaApi);
       simpanTetapan(); mesej("✅ Tetapan disimpan"); tabTetapan();
     });
+    $("#a-t-tampal").addEventListener("click", function () {
+      var inp = $('[data-k="sheetsUrl"]', el);
+      if (!navigator.clipboard || !navigator.clipboard.readText) { inp.focus(); mesej("Tekan lama pada medan pautan dan pilih Paste"); return; }
+      navigator.clipboard.readText().then(function (t) {
+        t = (t || "").trim();
+        if (!t) { mesej("Papan klip kosong. Salin pautan dahulu."); return; }
+        inp.value = t;
+        mesej(/^https:\/\/script\.google\.com\//.test(t) ? "✅ Pautan ditampal. Tekan Simpan tetapan." : "⚠️ Ditampal, tetapi pautan tidak bermula dengan https://script.google.com/");
+      }).catch(function () { inp.focus(); mesej("Tidak dapat membaca papan klip. Tekan lama pada medan dan pilih Paste."); });
+    });
+    $("#a-t-kosong").addEventListener("click", function () { var inp = $('[data-k="sheetsUrl"]', el); inp.value = ""; inp.focus(); });
     $("#a-t-uji").addEventListener("click", function () {
       var url = ($('[data-k="sheetsUrl"]', el).value || "").trim();
       if (!url) { mesej("Masukkan pautan dahulu"); return; }
