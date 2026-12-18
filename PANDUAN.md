@@ -21,7 +21,7 @@ Kategori (boleh diubah di Admin → Tetapan):
 - **Gangsa**: di bawah 60%
 - **Bomba Cilik**: Emas jika ≥ 70% api dipadam, Perak jika ≥ 40%
 
-Jika hadiah dalam satu kategori habis, roda kategori lain dipaparkan. Jika semua hadiah habis, peserta mendapat mesej terima kasih.
+Roda dewasa memaparkan **11 hadiah bernombor**. Hadiah yang dimenangi dipilih daripada kategori markah peserta (asal: Emas = No. 1–3, Perak = No. 4–7, Gangsa = No. 8–11; boleh diubah di Admin → Hadiah). Jika hadiah dalam satu kategori habis, kategori lain digunakan. Jika semua hadiah habis, peserta mendapat mesej terima kasih.
 
 ---
 
@@ -85,7 +85,7 @@ Dalam Google Sheet:
 | Apa | Fail |
 |---|---|
 | Soalan kuiz | `js/data-soalan.js` (dewasa) dan `js/data-soalan-kanak.js` (kanak-kanak): jawapan betul ditulis **pertama** dalam `pilihan`. |
-| Hadiah (nama, kategori, stok asal, gambar) | `js/data-hadiah.js` + gambar dalam `assets/hadiah/` |
+| Hadiah (nama, kategori, stok asal, gambar) | `js/data-hadiah.js` + gambar dalam `assets/hadiah/`. Naikkan `HADIAH_VERSI` supaya kiosk menggantikan senarai lama. |
 | Babak Hazard Hunt | `js/data-hazard.js` + gambar dalam `assets/hazard/` |
 
 **Gambar Hazard Hunt baharu:**

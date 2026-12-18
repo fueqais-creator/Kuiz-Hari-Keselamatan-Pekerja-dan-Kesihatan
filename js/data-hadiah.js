@@ -6,16 +6,22 @@
  * kumpulan: "dewasa" | "kanak" (roda hadiah berasingan untuk kanak-kanak)
  * gambar: fail dalam assets/hadiah/ (PNG/JPG/SVG, sebaiknya segi empat sama, latar lutsinar)
  */
+/* Tukar nombor ini setiap kali senarai hadiah ASAL diubah: kiosk akan menggantikan senarai lama secara automatik. */
+var HADIAH_VERSI = 2;
+
 var HADIAH_ASAL = [
-  { id: "botol-air",     nama: "Botol Air",      kategori: "emas",   kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/botol-air.svg" },
-  { id: "bekas-makanan", nama: "Bekas Makanan",  kategori: "emas",   kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/bekas-makanan.svg" },
-  { id: "payung",        nama: "Payung",         kategori: "emas",   kumpulan: "dewasa", stok: 5,  gambar: "assets/hadiah/payung.svg" },
-  { id: "mug",           nama: "Mug",            kategori: "perak",  kumpulan: "dewasa", stok: 20, gambar: "assets/hadiah/mug.svg" },
-  { id: "beg-kain",      nama: "Beg Kain",       kategori: "perak",  kumpulan: "dewasa", stok: 20, gambar: "assets/hadiah/beg-kain.svg" },
-  { id: "topi",          nama: "Topi",           kategori: "perak",  kumpulan: "dewasa", stok: 15, gambar: "assets/hadiah/topi.svg" },
-  { id: "pen",           nama: "Pen",            kategori: "gangsa", kumpulan: "dewasa", stok: 50, gambar: "assets/hadiah/pen.svg" },
-  { id: "rantai-kunci",  nama: "Rantai Kunci",   kategori: "gangsa", kumpulan: "dewasa", stok: 50, gambar: "assets/hadiah/rantai-kunci.svg" },
-  { id: "pelekat",       nama: "Pelekat",        kategori: "gangsa", kumpulan: "dewasa", stok: 50, gambar: "assets/hadiah/pelekat.svg" },
+  // ----- Dewasa: 11 hadiah bernombor (Emas 1-3, Perak 4-7, Gangsa 8-11; boleh ubah di Admin) -----
+  { id: "h1", nama: "1", kategori: "emas", kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/hadiah-1.svg" },
+  { id: "h2", nama: "2", kategori: "emas", kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/hadiah-2.svg" },
+  { id: "h3", nama: "3", kategori: "emas", kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/hadiah-3.svg" },
+  { id: "h4", nama: "4", kategori: "perak", kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/hadiah-4.svg" },
+  { id: "h5", nama: "5", kategori: "perak", kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/hadiah-5.svg" },
+  { id: "h6", nama: "6", kategori: "perak", kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/hadiah-6.svg" },
+  { id: "h7", nama: "7", kategori: "perak", kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/hadiah-7.svg" },
+  { id: "h8", nama: "8", kategori: "gangsa", kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/hadiah-8.svg" },
+  { id: "h9", nama: "9", kategori: "gangsa", kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/hadiah-9.svg" },
+  { id: "h10", nama: "10", kategori: "gangsa", kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/hadiah-10.svg" },
+  { id: "h11", nama: "11", kategori: "gangsa", kumpulan: "dewasa", stok: 10, gambar: "assets/hadiah/hadiah-11.svg" },
 
   // ----- Kanak-kanak -----
   { id: "k-kereta-bomba", nama: "Kereta Bomba Mainan", kategori: "emas",   kumpulan: "kanak", stok: 10, gambar: "assets/hadiah/kereta-bomba.svg" },

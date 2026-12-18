@@ -41,6 +41,7 @@
     perakMin: 60,        // % markah minimum untuk Perak
     idle: 60,            // saat tanpa sentuhan sebelum kembali ke skrin utama
     bunyi: true,
+    rodaSemua: true,     // papar semua hadiah pada roda (true) atau hadiah kategori sahaja (false)
     sheetsUrl: "",
     namaPeranti: "Kiosk 1"
   };
@@ -48,7 +49,13 @@
 
   function muatHadiah() {
     var tersimpan = muat(K.hadiah, null);
-    if (!tersimpan) return HADIAH_ASAL.map(function (h) { return Object.assign({}, h); });
+    var versi = muat("kkp_hadiah_versi", 1);
+    if (!tersimpan || versi !== HADIAH_VERSI) {
+      simpan("kkp_hadiah_versi", HADIAH_VERSI);
+      var baru = HADIAH_ASAL.map(function (h) { return Object.assign({}, h); });
+      simpan(K.hadiah, baru);
+      return baru;
+    }
     var ada = {};
     tersimpan.forEach(function (h) { ada[h.id] = true; if (!h.kumpulan) h.kumpulan = "dewasa"; });
     HADIAH_ASAL.forEach(function (h) { if (!ada[h.id]) tersimpan.push(Object.assign({}, h)); });
@@ -628,16 +635,20 @@
     var kat = null, senarai = [];
     for (var i = 0; i < urutan.length; i++) { senarai = hadiahTersedia(urutan[i]); if (senarai.length) { kat = urutan[i]; break; } }
     roda.kategoriSebenar = kat;
+    roda.senarai = senarai;
     if (!kat) {
       // Semua hadiah habis
       kemaskiniRekodHadiah("Tiada (stok habis)");
       paparHadiah(null);
       return;
     }
-    // Segmen: ulang senarai sehingga sekurang-kurangnya 6 segmen
-    var seg = [];
-    while (seg.length < 6) seg = seg.concat(senarai);
-    if (seg.length > 12) seg = seg.slice(0, 12);
+    // Segmen: papar SEMUA hadiah kumpulan ini (yang masih ada stok) pada roda.
+    // Hadiah yang dimenangi tetap dipilih daripada kategori markah peserta.
+    var seg = hadiah.filter(function (h) { return (h.kumpulan || "dewasa") === sesi.kumpulan && Number(h.stok) > 0; });
+    if (!tetapan.rodaSemua) seg = senarai.slice();
+    var asas = seg.slice();
+    while (seg.length < 6) seg = seg.concat(asas);
+    if (seg.length > 16) seg = seg.slice(0, 16);
     roda.segmen = seg;
     $("#roda-kategori").textContent = (sesi.kumpulan === "kanak" ? "Hadiah Cilik" : "Roda Hadiah") + " · Kategori " + LABEL_KAT[kat].charAt(0) + LABEL_KAT[kat].slice(1).toLowerCase();
     $("#btn-putar").disabled = false;
@@ -673,7 +684,8 @@
         ctx.restore();
         // nama hadiah
         ctx.fillStyle = "#fff"; ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = saiz * 0.008;
-        var nm = roda.segmen[i].nama, fs = Math.round(saiz * (n > 8 ? 0.032 : 0.038)), ruang = R * 0.36;
+        var nm = roda.segmen[i].nama, pendek = nm.length <= 3;
+        var fs = Math.round(saiz * (pendek ? 0.075 : n > 8 ? 0.032 : 0.038)), ruang = R * 0.36;
         ctx.font = "700 " + fs + "px Fredoka, Arial, sans-serif";
         while (ctx.measureText(nm).width > ruang && fs > saiz * 0.018) { fs--; ctx.font = "700 " + fs + "px Fredoka, Arial, sans-serif"; }
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -704,6 +716,7 @@
     rodaBerputar = true;
     var senarai = hadiahTersedia(roda.kategoriSebenar);
     var menang = pilihHadiahBerwajaran(senarai);
+    if (!roda.segmen.some(function (h) { return h.id === menang.id; })) menang = senarai[0];
     var calon = [];
     roda.segmen.forEach(function (h, i) { if (h.id === menang.id) calon.push(i); });
     var idx = calon[Math.floor(Math.random() * calon.length)];
@@ -727,12 +740,14 @@
         // Tolak stok & kemas kini rekod
         var h = hadiah.filter(function (x) { return x.id === menang.id; })[0];
         if (h) { h.stok = Math.max(0, Number(h.stok) - 1); simpanHadiah(); }
-        kemaskiniRekodHadiah(menang.nama);
+        kemaskiniRekodHadiah(namaPenuh(menang));
         setTimeout(function () { paparHadiah(menang); }, 400);
       }
     }
     requestAnimationFrame(langkah);
   });
+
+  function namaPenuh(h) { return /^\d+$/.test(String(h.nama).trim()) ? "Hadiah No. " + h.nama : h.nama; }
 
   function kemaskiniRekodHadiah(namaHadiah) {
     var r = rekod.filter(function (x) { return x.id === sesi.rekodId; })[0];
@@ -743,7 +758,7 @@
     var o = $("#o-hadiah");
     if (h) {
       $("#hadiah-img").src = h.gambar; $("#hadiah-img").style.display = "";
-      $("#hadiah-nama").textContent = h.nama;
+      $("#hadiah-nama").textContent = namaPenuh(h);
       $(".tahniah", o).textContent = "TAHNIAH!";
     } else {
       $("#hadiah-img").style.display = "none";
@@ -988,6 +1003,7 @@
       medan("perakMin", "Perak: markah minimum (%)", "number", "Contoh: 60 = 3/5 soalan. Di bawah nilai ini = Gangsa") +
       "<h3>Kiosk</h3>" +
       medan("idle", "Kembali ke skrin utama selepas tiada sentuhan (saat)", "number") +
+      '<label class="medan"><span>Paparan roda</span><select data-k="rodaSemua"><option value="1"' + (tetapan.rodaSemua ? " selected" : "") + '>Papar semua hadiah (pemenang ikut kategori markah)</option><option value="0"' + (!tetapan.rodaSemua ? " selected" : "") + ">Papar hadiah kategori peserta sahaja</option></select></label>" +
       '<label class="medan"><span>Bunyi</span><select data-k="bunyi"><option value="1"' + (tetapan.bunyi ? " selected" : "") + '>Hidup</option><option value="0"' + (!tetapan.bunyi ? " selected" : "") + ">Senyap</option></select></label>" +
       medan("namaPeranti", "Nama peranti (untuk rekod)", "text") +
       medan("pin", "PIN Admin", "text", "Tukar daripada 1234 sebelum acara") +
@@ -998,6 +1014,7 @@
       $$("[data-k]", el).forEach(function (inp) {
         var k = inp.getAttribute("data-k"), v = inp.value;
         if (k === "bunyi") tetapan.bunyi = v === "1";
+        else if (k === "rodaSemua") tetapan.rodaSemua = v === "1";
         else if (typeof TETAPAN_ASAL[k] === "number") tetapan[k] = Math.max(0, Number(v) || 0);
         else tetapan[k] = v.trim();
       });
