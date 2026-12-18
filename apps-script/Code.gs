@@ -19,11 +19,9 @@ function doPost(e) {
     var data = JSON.parse(e.postData.contents);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName(NAMA_REKOD) || ss.insertSheet(NAMA_REKOD);
-    if (sh.getLastRow() === 0) {
-      sh.appendRow(data.kepala);
-      sh.getRange(1, 1, 1, data.kepala.length).setFontWeight("bold").setBackground("#ffcc00");
-      sh.setFrozenRows(1);
-    }
+    // Baris kepala sentiasa dikemas kini (lajur baharu seperti "Kumpulan" ditambah automatik)
+    sh.getRange(1, 1, 1, data.kepala.length).setValues([data.kepala]).setFontWeight("bold").setBackground("#ffcc00");
+    sh.setFrozenRows(1);
     // Peta ID → nombor baris
     var peta = {};
     var n = sh.getLastRow();
@@ -52,10 +50,14 @@ function binaRingkasan(ss) {
   var sh = ss.insertSheet(NAMA_RINGKASAN);
   var R = NAMA_REKOD;
   sh.getRange("A1:B1").setValues([["Ringkasan Penyertaan", ""]]).setFontWeight("bold").setFontSize(14);
-  sh.getRange("A3:B9").setFormulas([
+  sh.getRange("A3:B13").setFormulas([
     ['="Jumlah penyertaan"', '=COUNTA(' + R + '!A2:A)'],
+    ['="Dewasa"', '=COUNTIF(' + R + '!K2:K,"Dewasa")'],
+    ['="Kanak-kanak"', '=COUNTIF(' + R + '!K2:K,"Kanak-kanak")'],
     ['="Kuiz"', '=COUNTIF(' + R + '!E2:E,"Kuiz")'],
     ['="Hazard Hunt"', '=COUNTIF(' + R + '!E2:E,"Hazard Hunt")'],
+    ['="Kuiz Cilik"', '=COUNTIF(' + R + '!E2:E,"Kuiz Cilik")'],
+    ['="Bomba Cilik"', '=COUNTIF(' + R + '!E2:E,"Bomba Cilik")'],
     ['="Kategori Emas"', '=COUNTIF(' + R + '!H2:H,"Emas")'],
     ['="Kategori Perak"', '=COUNTIF(' + R + '!H2:H,"Perak")'],
     ['="Kategori Gangsa"', '=COUNTIF(' + R + '!H2:H,"Gangsa")'],

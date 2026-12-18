@@ -30,17 +30,41 @@
     </div>
     <div class="mula-bawah">
       <div class="cip-baris">
-        <span class="cip">🎯 Kuiz KKP</span><span class="cip">🔍 Hazard Hunt</span><span class="cip">🎁 Hadiah</span>
+        <span class="cip">🎯 Kuiz KKP</span><span class="cip">🔍 Hazard Hunt</span><span class="cip">🚒 Bomba Cilik</span><span class="cip">🎁 Hadiah</span>
       </div>
       <button id="btn-mula" class="btn btn-kuning btn-gergasi denyut">SENTUH UNTUK MULA</button>
       <p class="kecil pudar">Jawab, cari bahaya, putar roda dan menang hadiah!</p>
     </div>
   </section>
 
+  <!-- ============ SKRIN KUMPULAN ============ -->
+  <section id="s-kumpulan" class="skrin">
+    <header class="kepala">
+      <button class="btn-kembali" data-ke="s-mula">‹ Kembali</button>
+      <img class="logo-kecil" src="assets/logo.png" alt="">
+    </header>
+    <div class="isi-tengah">
+      <h2 class="tajuk">Siapa yang bermain?</h2>
+      <p class="kecil pudar">Pilih kategori peserta</p>
+    </div>
+    <div class="bawah pilih-kad">
+      <button id="btn-kumpulan-dewasa" class="kad-kumpulan kad-biru">
+        <span class="emoji-besar">👷</span>
+        <span class="kad-teks"><b>Dewasa</b><small>Kuiz KKP &amp; Hazard Hunt</small></span>
+        <span class="anak-panah">›</span>
+      </button>
+      <button id="btn-kumpulan-kanak" class="kad-kumpulan kad-pink">
+        <span class="emoji-besar">🎈</span>
+        <span class="kad-teks"><b>Kanak-kanak</b><small>Kuiz Cilik &amp; Bomba Cilik</small></span>
+        <span class="anak-panah">›</span>
+      </button>
+    </div>
+  </section>
+
   <!-- ============ SKRIN NAMA ============ -->
   <section id="s-nama" class="skrin">
     <header class="kepala">
-      <button class="btn-kembali" data-ke="s-mula">‹ Kembali</button>
+      <button class="btn-kembali" data-ke="s-kumpulan">‹ Kembali</button>
       <img class="logo-kecil" src="assets/logo.png" alt="">
     </header>
     <div class="isi-tengah">
@@ -65,14 +89,24 @@
       <h2 class="tajuk">Pilih cabaran anda</h2>
     </div>
     <div class="bawah pilih-kad">
-      <button id="btn-pilih-kuiz" class="kad-cabaran kad-ungu">
+      <button id="btn-pilih-kuiz" class="kad-cabaran kad-ungu hanya-dewasa">
         <span class="ikon-cabaran" data-ikon="kuiz"></span>
         <span class="kad-teks"><b>Kuiz KKP</b><small id="info-kuiz">Jawab 5 soalan keselamatan</small></span>
         <span class="anak-panah">›</span>
       </button>
-      <button id="btn-pilih-hazard" class="kad-cabaran kad-oren">
+      <button id="btn-pilih-hazard" class="kad-cabaran kad-oren hanya-dewasa">
         <span class="ikon-cabaran" data-ikon="kanta"></span>
         <span class="kad-teks"><b>Hazard Hunt</b><small>Cari semua bahaya dalam gambar</small></span>
+        <span class="anak-panah">›</span>
+      </button>
+      <button id="btn-pilih-kuiz-kanak" class="kad-cabaran kad-ungu hanya-kanak">
+        <span class="ikon-cabaran emoji-ikon">🦉</span>
+        <span class="kad-teks"><b>Kuiz Cilik</b><small id="info-kuiz-kanak">Jawab 5 soalan yang seronok</small></span>
+        <span class="anak-panah">›</span>
+      </button>
+      <button id="btn-pilih-api" class="kad-cabaran kad-merah hanya-kanak">
+        <span class="ikon-cabaran emoji-ikon">🚒</span>
+        <span class="kad-teks"><b>Bomba Cilik</b><small id="info-api">Padam seberapa banyak api</small></span>
         <span class="anak-panah">›</span>
       </button>
       <p class="kecil pudar tengah">Semua peserta akan memutar Roda Hadiah. Lebih tinggi markah, lebih hebat hadiahnya! 🎁</p>
@@ -89,6 +123,7 @@
     <div class="isi-kuiz">
       <div class="kad-soalan">
         <span id="kuiz-topik" class="topik"></span>
+        <div id="kuiz-emoji" class="kuiz-emoji tersembunyi"></div>
         <p id="kuiz-soalan" class="teks-soalan"></p>
       </div>
       <div id="kuiz-terangan" class="kad-terangan tersembunyi"></div>
@@ -119,6 +154,32 @@
     <div class="bawah hazard-bawah">
       <div id="hazard-toast" class="hazard-toast"></div>
       <button id="btn-hazard-tamat" class="btn btn-gelap">SAYA SUDAH SELESAI</button>
+    </div>
+  </section>
+
+  <!-- ============ SKRIN BOMBA CILIK ============ -->
+  <section id="s-api" class="skrin">
+    <header class="kepala">
+      <div class="hazard-info">
+        <b>🚒 Bomba Cilik</b>
+        <span>Api dipadam: <b id="api-skor">0</b></span>
+      </div>
+      <div class="pemasa"><span data-ikon="jam"></span><b id="api-masa">45</b></div>
+    </header>
+    <div class="bar-masa"><div id="api-bar"></div></div>
+    <p class="arahan">Ketik <b>🔥 API</b> untuk memadamnya!</p>
+    <div class="api-wadah">
+      <div class="bangunan">
+        <div class="bumbung"></div>
+        <div class="dinding">
+          <div id="api-tingkap" class="grid-tingkap"></div>
+          <div class="pintu"></div>
+        </div>
+      </div>
+      <div class="lori" data-ikon="lori"></div>
+    </div>
+    <div class="bawah hazard-bawah">
+      <div id="api-tip" class="hazard-toast"></div>
     </div>
   </section>
 
@@ -212,6 +273,7 @@
   <canvas id="konfeti"></canvas>
 
   <script src="js/data-soalan.js"></script>
+  <script src="js/data-soalan-kanak.js"></script>
   <script src="js/data-hazard.js"></script>
   <script src="js/data-hadiah.js"></script>
   <script src="js/app.js"></script>

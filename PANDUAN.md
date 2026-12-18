@@ -6,16 +6,20 @@ Aplikasi web untuk kiosk skrin sentuh menegak (Android 7.1.2, Chrome 116). Ia be
 | Bahagian | Keterangan |
 |---|---|
 | Skrin Mula | "Sentuh untuk Mula". Tekan lama logo 3 saat untuk ke Admin. |
+| Kategori peserta | **Dewasa** atau **Kanak-kanak**. |
 | Nama | Peserta menaip nama menggunakan papan kekunci besar dalam app (wajib). |
 | Kuiz KKP | 5 soalan rawak daripada 30 soalan (boleh diubah di Admin), dengan penerangan selepas setiap jawapan. |
 | Hazard Hunt | 1 babak rawak. Ketik semua bahaya dalam had masa. |
-| Roda Hadiah | Semua peserta memutar roda. Kategori roda (Emas/Perak/Gangsa) ikut peratus markah. |
+| Kuiz Cilik (kanak-kanak) | 5 soalan rawak daripada 20 soalan bergambar, 3 pilihan jawapan, tanpa had masa. |
+| Bomba Cilik (kanak-kanak) | Ketik 🔥 api yang muncul di tingkap bangunan dalam 45 saat. Ketik 🐱 atau 👦 akan menolak markah. |
+| Roda Hadiah | Semua peserta memutar roda. Kategori roda (Emas/Perak/Gangsa) ikut peratus markah. Dewasa dan kanak-kanak mempunyai **senarai hadiah berasingan**. |
 | Admin (PIN asal: **1234**) | Rekod, eksport CSV, hantar ke Google Sheets, stok hadiah, tetapan, alat koordinat. |
 
 Kategori (boleh diubah di Admin → Tetapan):
 - **Emas**: 100% (semua betul / semua bahaya dijumpai)
 - **Perak**: 60% ke atas
 - **Gangsa**: di bawah 60%
+- **Bomba Cilik**: Emas jika ≥ 70% api dipadam, Perak jika ≥ 40%
 
 Jika hadiah dalam satu kategori habis, roda kategori lain dipaparkan. Jika semua hadiah habis, peserta mendapat mesej terima kasih.
 
@@ -72,7 +76,7 @@ App perlu dibuka melalui pautan **https** supaya ia boleh disimpan untuk kegunaa
 Admin → Rekod → **☁️ Hantar ke Google Sheets**. Rekod yang sudah dihantar ditanda ✅, jadi rekod tidak akan berganda walaupun butang ditekan lagi.
 
 Dalam Google Sheet:
-- Helaian **Rekod**: ID, Tarikh, Masa, Nama, Cabaran, Markah, Peratus, Kategori, Hadiah, Peranti.
+- Helaian **Rekod**: ID, Tarikh, Masa, Nama, Cabaran, Markah, Peratus, Kategori, Hadiah, Peranti, Kumpulan.
 - Helaian **Ringkasan**: jumlah penyertaan, kategori, purata markah, hadiah dimenangi dan penyertaan ikut tarikh.
 
 ---
@@ -80,7 +84,7 @@ Dalam Google Sheet:
 ## 6. Menukar kandungan
 | Apa | Fail |
 |---|---|
-| Soalan kuiz | `js/data-soalan.js`: jawapan betul ditulis **pertama** dalam `pilihan`. |
+| Soalan kuiz | `js/data-soalan.js` (dewasa) dan `js/data-soalan-kanak.js` (kanak-kanak): jawapan betul ditulis **pertama** dalam `pilihan`. |
 | Hadiah (nama, kategori, stok asal, gambar) | `js/data-hadiah.js` + gambar dalam `assets/hadiah/` |
 | Babak Hazard Hunt | `js/data-hazard.js` + gambar dalam `assets/hazard/` |
 

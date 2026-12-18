@@ -32,6 +32,11 @@
     bilanganSoalan: 5,
     masaSoalan: 20,      // saat, 0 = tiada had
     masaHazard: 90,      // saat
+    bilanganSoalanKanak: 5,
+    masaSoalanKanak: 0,  // saat, 0 = tiada had (kanak-kanak)
+    masaApi: 45,         // saat, permainan Bomba Cilik
+    emasMinApi: 70,      // % api dipadam untuk Emas (Bomba Cilik)
+    perakMinApi: 40,     // % api dipadam untuk Perak (Bomba Cilik)
     emasMin: 100,        // % markah minimum untuk Emas
     perakMin: 60,        // % markah minimum untuk Perak
     idle: 60,            // saat tanpa sentuhan sebelum kembali ke skrin utama
@@ -44,6 +49,9 @@
   function muatHadiah() {
     var tersimpan = muat(K.hadiah, null);
     if (!tersimpan) return HADIAH_ASAL.map(function (h) { return Object.assign({}, h); });
+    var ada = {};
+    tersimpan.forEach(function (h) { ada[h.id] = true; if (!h.kumpulan) h.kumpulan = "dewasa"; });
+    HADIAH_ASAL.forEach(function (h) { if (!ada[h.id]) tersimpan.push(Object.assign({}, h)); });
     return tersimpan;
   }
   var hadiah = muatHadiah();
@@ -65,6 +73,7 @@
     hadiah: '<svg viewBox="0 0 100 100"><rect x="12" y="40" width="76" height="52" rx="6" fill="#7c5cff"/><rect x="6" y="28" width="88" height="18" rx="5" fill="#9b82ff"/><rect x="44" y="28" width="12" height="64" fill="#ffcc00"/><path d="M50 28 C40 6 18 14 30 28 M50 28 C60 6 82 14 70 28" stroke="#ffcc00" stroke-width="7" fill="none"/></svg>',
     kuiz: '<svg viewBox="0 0 100 100"><rect x="8" y="10" width="84" height="64" rx="16" fill="#fff"/><path d="M30 74 L24 92 L46 74Z" fill="#fff"/><path d="M40 34 q0 -12 12 -12 q12 0 12 11 q0 8 -9 12 q-4 2 -4 8" stroke="#7c5cff" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="51" cy="62" r="5" fill="#7c5cff"/></svg>',
     kanta: '<svg viewBox="0 0 100 100"><circle cx="42" cy="42" r="28" fill="#fff" opacity=".35"/><circle cx="42" cy="42" r="28" stroke="#fff" stroke-width="10" fill="none"/><path d="M62 62 L88 88" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M38 30 l4 16 M42 54 v1" stroke="#ff3b4e" stroke-width="8" stroke-linecap="round"/></svg>',
+    lori: '<svg viewBox="0 0 200 110"><rect x="10" y="40" width="120" height="50" rx="8" fill="#ff3b4e"/><path d="M130 50 h36 l22 24 v16 h-58z" fill="#ff3b4e"/><path d="M138 56 h24 l14 16 h-38z" fill="#bde0fe"/><rect x="20" y="28" width="104" height="8" rx="4" fill="#adb5bd"/><path d="M24 32 L120 32 M36 28 v8 M52 28 v8 M68 28 v8 M84 28 v8 M100 28 v8" stroke="#6c757d" stroke-width="3"/><rect x="20" y="58" width="100" height="8" fill="#ffcc00"/><circle cx="45" cy="92" r="14" fill="#212529"/><circle cx="45" cy="92" r="6" fill="#adb5bd"/><circle cx="160" cy="92" r="14" fill="#212529"/><circle cx="160" cy="92" r="6" fill="#adb5bd"/><rect x="150" y="38" width="16" height="10" rx="3" fill="#1fb6ff"/></svg>',
     jam: '<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="38" fill="#ff7a1a"/><circle cx="50" cy="54" r="29" fill="#fff"/><path d="M50 54 V34 M50 54 L64 62" stroke="#1a1f3d" stroke-width="7" stroke-linecap="round"/><rect x="42" y="6" width="16" height="10" rx="3" fill="#ff7a1a"/></svg>'
   };
   $$("[data-ikon]").forEach(function (el) { el.innerHTML = IKON[el.getAttribute("data-ikon")] || ""; });
@@ -100,7 +109,7 @@
   // ---------------------------------------------------------
   // Navigasi skrin & keadaan sesi
   // ---------------------------------------------------------
-  var sesi = { nama: "", cabaran: null, skor: 0, jumlah: 0, kategori: "gangsa", rekodId: null };
+  var sesi = { nama: "", kumpulan: "dewasa", cabaran: null, skor: 0, jumlah: 0, kategori: "gangsa", rekodId: null };
   var skrinKini = "s-mula";
   var pemasaAktif = [];
 
@@ -125,7 +134,8 @@
   }
 
   function tamatSesi() {
-    sesi = { nama: "", cabaran: null, skor: 0, jumlah: 0, kategori: "gangsa", rekodId: null };
+    sesi = { nama: "", kumpulan: "dewasa", cabaran: null, skor: 0, jumlah: 0, kategori: "gangsa", rekodId: null };
+    document.body.classList.remove("mod-kanak");
     namaInput = "";
     kemaskiniNama();
     $("#o-hadiah").classList.add("tersembunyi");
@@ -169,8 +179,20 @@
   // ---------------------------------------------------------
   $("#btn-mula").addEventListener("click", function () {
     sediaAudio(); skrinPenuh(); bunyi.ketik();
-    ke("s-nama");
+    ke("s-kumpulan");
   });
+
+  // ---------------------------------------------------------
+  // SKRIN KUMPULAN (Dewasa / Kanak-kanak)
+  // ---------------------------------------------------------
+  function pilihKumpulan(k) {
+    sesi.kumpulan = k;
+    document.body.classList.toggle("mod-kanak", k === "kanak");
+    bunyi.ketik();
+    ke("s-nama");
+  }
+  $("#btn-kumpulan-dewasa").addEventListener("click", function () { pilihKumpulan("dewasa"); });
+  $("#btn-kumpulan-kanak").addEventListener("click", function () { pilihKumpulan("kanak"); });
 
   // Tekan lama logo 3 saat → Admin
   (function () {
@@ -223,8 +245,15 @@
   // ---------------------------------------------------------
   // SKRIN PILIH
   // ---------------------------------------------------------
-  $("#info-kuiz").textContent = "Jawab " + tetapan.bilanganSoalan + " soalan keselamatan";
-  $("#btn-pilih-kuiz").addEventListener("click", function () { bunyi.ketik(); mulaKuiz(); });
+  function kemaskiniInfo() {
+    $("#info-kuiz").textContent = "Jawab " + tetapan.bilanganSoalan + " soalan keselamatan";
+    $("#info-kuiz-kanak").textContent = "Jawab " + tetapan.bilanganSoalanKanak + " soalan yang seronok";
+    $("#info-api").textContent = "Padam seberapa banyak api dalam " + tetapan.masaApi + " saat";
+  }
+  kemaskiniInfo();
+  $("#btn-pilih-kuiz").addEventListener("click", function () { bunyi.ketik(); mulaKuiz(false); });
+  $("#btn-pilih-kuiz-kanak").addEventListener("click", function () { bunyi.ketik(); mulaKuiz(true); });
+  $("#btn-pilih-api").addEventListener("click", function () { bunyi.ketik(); mulaApi(); });
   $("#btn-pilih-hazard").addEventListener("click", function () { bunyi.ketik(); mulaHazard(); });
 
   // ---------------------------------------------------------
@@ -232,10 +261,11 @@
   // ---------------------------------------------------------
   var kuiz = { soalan: [], i: 0, betul: 0, keputusan: [] };
 
-  function mulaKuiz() {
-    var n = Math.min(Number(tetapan.bilanganSoalan) || 5, BANK_SOALAN.length);
-    kuiz = { soalan: kocok(BANK_SOALAN).slice(0, n), i: 0, betul: 0, keputusan: [] };
-    sesi.cabaran = "Kuiz";
+  function mulaKuiz(kanak) {
+    var bank = kanak ? BANK_SOALAN_KANAK : BANK_SOALAN;
+    var n = Math.min(Number(kanak ? tetapan.bilanganSoalanKanak : tetapan.bilanganSoalan) || 5, bank.length);
+    kuiz = { soalan: kocok(bank).slice(0, n), i: 0, betul: 0, keputusan: [], masa: Number(kanak ? tetapan.masaSoalanKanak : tetapan.masaSoalan) || 0 };
+    sesi.cabaran = kanak ? "Kuiz Cilik" : "Kuiz";
     ke("s-kuiz");
     paparSoalan();
   }
@@ -255,6 +285,8 @@
     paparLangkah();
     $("#kuiz-topik").textContent = "Soalan " + (kuiz.i + 1) + " / " + kuiz.soalan.length + " · " + s.topik;
     $("#kuiz-soalan").textContent = s.soalan;
+    var em = $("#kuiz-emoji");
+    em.textContent = s.emoji || ""; em.classList.toggle("tersembunyi", !s.emoji);
     $("#kuiz-terangan").classList.add("tersembunyi");
     $("#btn-kuiz-seterusnya").classList.add("tersembunyi");
     var senarai = $("#kuiz-pilihan");
@@ -264,7 +296,7 @@
       return '<button class="pilihan" data-betul="' + (p.betul ? 1 : 0) + '"><span class="huruf">' + "ABCD"[i] + "</span><span>" + esc(p.t) + "</span></button>";
     }).join("");
     // Pemasa soalan
-    var had = Number(tetapan.masaSoalan) || 0;
+    var had = kuiz.masa;
     var pem = $(".pemasa", $("#s-kuiz"));
     var bar = $("#kuiz-bar");
     if (had > 0) {
@@ -312,7 +344,8 @@
     var s = kuiz.soalan[kuiz.i];
     var tr = $("#kuiz-terangan");
     tr.className = "kad-terangan " + (betul ? "betul" : "salah");
-    tr.innerHTML = "<b>" + (betul ? "✅ Betul!" : (butang ? "❌ Kurang tepat" : "⏰ Masa tamat!")) + "</b>" + esc(s.terangan);
+    var pujian = sesi.kumpulan === "kanak" ? kocok(["Hebat!", "Bijak!", "Syabas!", "Pandai!"])[0] : "Betul!";
+    tr.innerHTML = "<b>" + (betul ? "✅ " + pujian : (butang ? "❌ Kurang tepat" : "⏰ Masa tamat!")) + "</b>" + esc(s.terangan);
     var btn = $("#btn-kuiz-seterusnya");
     btn.textContent = kuiz.i + 1 < kuiz.soalan.length ? "SOALAN SETERUSNYA ›" : "LIHAT KEPUTUSAN ›";
     btn.classList.remove("tersembunyi");
@@ -424,12 +457,114 @@
   $("#btn-hazard-tamat").addEventListener("click", function () { bunyi.ketik(); tamatHazard("Cabaran tamat"); });
 
   // ---------------------------------------------------------
+  // BOMBA CILIK: PADAM API! (kanak-kanak)
+  // ---------------------------------------------------------
+  var api = { tamat: true, padam: 0, salah: 0, muncul: 0 };
+  var TIPS_API = [
+    "Jika berlaku kebakaran, keluar segera dan hubungi 999!",
+    "Jangan bermain dengan mancis atau pemetik api.",
+    "Jika ada asap, merangkak rendah untuk keluar.",
+    "Jika baju terbakar: berhenti, baring dan guling!",
+    "Jangan bersembunyi semasa kebakaran. Keluar dan beritahu orang dewasa."
+  ];
+  (function binaTingkap() {
+    var g = $("#api-tingkap"), h = "";
+    for (var i = 0; i < 12; i++) h += '<div class="tingkap" data-i="' + i + '"><span class="isi"></span></div>';
+    g.innerHTML = h;
+  })();
+
+  function kemaskiniApi() { $("#api-skor").textContent = Math.max(0, api.padam - api.salah); }
+
+  function mulaApi() {
+    api = { tamat: false, padam: 0, salah: 0, muncul: 0, mula: Date.now(), had: Math.max(15, Number(tetapan.masaApi) || 45) };
+    sesi.cabaran = "Bomba Cilik";
+    $$(".tingkap", $("#api-tingkap")).forEach(kosongkan);
+    $("#api-tip").innerHTML = "<b>🚒 Sedia, Bomba Cilik!</b><span>Ketik 🔥 untuk memadam api. Jangan ketik 🐱 dan 👦 ya!</span>";
+    kemaskiniApi();
+    ke("s-api");
+    var pem = $(".pemasa", $("#s-api"));
+    pem.classList.remove("kritikal");
+    $("#api-masa").textContent = api.had;
+    $("#api-bar").style.transform = "scaleX(1)";
+    var t = setInterval(function () {
+      var baki = api.had - (Date.now() - api.mula) / 1000;
+      $("#api-bar").style.transform = "scaleX(" + Math.max(0, baki / api.had) + ")";
+      var sk = Math.ceil(Math.max(0, baki));
+      if (String(sk) !== $("#api-masa").textContent) {
+        $("#api-masa").textContent = sk;
+        if (sk <= 5 && sk > 0) { pem.classList.add("kritikal"); bunyi.amaran(); }
+      }
+      if (baki <= 0) { clearInterval(t); tamatApi(); }
+    }, 100);
+    pemasaAktif.push(t);
+    pemasaAktif.push(setTimeout(jelma, 900));
+  }
+
+  function jelma() {
+    if (api.tamat) return;
+    var kemajuan = Math.min(1, (Date.now() - api.mula) / 1000 / api.had);
+    var kosong = $$(".tingkap", $("#api-tingkap")).filter(function (t) { return !t.classList.contains("ada"); });
+    if (kosong.length) {
+      var t = kosong[Math.floor(Math.random() * kosong.length)];
+      var r = Math.random();
+      var jenis = r < 0.75 ? "api" : r < 0.88 ? "kucing" : "budak";
+      var hayat = jenis === "api" ? 1900 - 800 * kemajuan : 1500;
+      var token = idBaru();
+      t.className = "tingkap ada " + jenis;
+      t.setAttribute("data-token", token);
+      $(".isi", t).textContent = jenis === "api" ? "🔥" : jenis === "kucing" ? "🐱" : "👦";
+      if (jenis === "api") api.muncul++;
+      pemasaAktif.push(setTimeout(function () { if (t.getAttribute("data-token") === token) kosongkan(t); }, hayat));
+    }
+    pemasaAktif.push(setTimeout(jelma, 1200 - 500 * kemajuan));
+  }
+
+  function kosongkan(t) { t.className = "tingkap"; t.removeAttribute("data-token"); $(".isi", t).textContent = ""; }
+
+  function percik(t, teks) {
+    var p = document.createElement("span");
+    p.className = "percik"; p.textContent = teks;
+    t.appendChild(p);
+    setTimeout(function () { p.remove(); }, 700);
+  }
+
+  $("#api-tingkap").addEventListener("pointerdown", function (e) {
+    if (api.tamat) return;
+    var t = e.target.closest(".tingkap");
+    if (!t || !t.classList.contains("ada")) return;
+    if (t.classList.contains("api")) {
+      api.padam++;
+      bunyi.jumpa();
+      kosongkan(t); percik(t, "💦");
+    } else {
+      api.salah++;
+      bunyi.salah();
+      var kucing = t.classList.contains("kucing");
+      kosongkan(t); percik(t, "❌");
+      $("#api-tip").innerHTML = "<b>Alamak!</b><span>" + (kucing ? "Itu kucing, bukan api! Selamatkan kucing ya. 🐱" : "Itu kawan kita, bukan api! 👦") + "</span>";
+    }
+    kemaskiniApi();
+  });
+
+  function tamatApi() {
+    if (api.tamat) return;
+    api.tamat = true;
+    hentiPemasa();
+    $$(".tingkap", $("#api-tingkap")).forEach(kosongkan);
+    var jumlah = Math.max(1, api.muncul);
+    var skor = Math.min(jumlah, Math.max(0, api.padam - api.salah));
+    $("#api-tip").innerHTML = "<b>⏰ Masa tamat! Kamu padam " + api.padam + " api!</b><span>💡 " + esc(kocok(TIPS_API)[0]) + "</span>";
+    pemasaAktif.push(setTimeout(function () { tamatCabaran(skor, jumlah, "api dipadam"); }, 3000));
+  }
+
+  // ---------------------------------------------------------
   // KEPUTUSAN
   // ---------------------------------------------------------
   function kiraKategori(skor, jumlah) {
     var pct = jumlah ? skor / jumlah * 100 : 0;
-    if (pct >= Number(tetapan.emasMin)) return "emas";
-    if (pct >= Number(tetapan.perakMin)) return "perak";
+    var api = sesi.cabaran === "Bomba Cilik";
+    if (pct >= Number(api ? tetapan.emasMinApi : tetapan.emasMin)) return "emas";
+    if (pct >= Number(api ? tetapan.perakMinApi : tetapan.perakMin)) return "perak";
     return "gangsa";
   }
   var LABEL_KAT = { emas: "EMAS", perak: "PERAK", gangsa: "GANGSA" };
@@ -439,20 +574,27 @@
     gangsa: "Terima kasih kerana mencuba! Teruskan belajar tentang keselamatan. Anda layak memutar Roda Hadiah Kategori GANGSA! 🥉"
   };
 
+  var MESEJ_KAT_KANAK = {
+    emas: "Wah, hebatnya! Kamu memang Wira Keselamatan! Jom putar Roda Hadiah EMAS! 🏆",
+    perak: "Bagus sekali! Kamu sangat bijak! Jom putar Roda Hadiah PERAK! 🥈",
+    gangsa: "Syabas kerana mencuba! Jom putar Roda Hadiah GANGSA! 🥉"
+  };
+
   function tamatCabaran(skor, jumlah, label) {
     sesi.skor = skor; sesi.jumlah = jumlah;
     sesi.kategori = kiraKategori(skor, jumlah);
     var r = {
-      id: idBaru(), masa: Date.now(), nama: sesi.nama, cabaran: sesi.cabaran,
+      id: idBaru(), masa: Date.now(), nama: sesi.nama, kumpulan: sesi.kumpulan, cabaran: sesi.cabaran,
       skor: skor, jumlah: jumlah, kategori: sesi.kategori, hadiah: "(tidak diputar)", hantar: false
     };
     rekod.push(r); simpanRekod();
     sesi.rekodId = r.id;
     $("#pingat").className = "pingat " + sesi.kategori;
     $("#pingat-label").textContent = LABEL_KAT[sesi.kategori];
-    $("#skor-nilai").textContent = skor + "/" + jumlah;
-    $("#skor-label").textContent = label;
-    $("#keputusan-mesej").textContent = MESEJ_KAT[sesi.kategori];
+    var bomba = sesi.cabaran === "Bomba Cilik";
+    $("#skor-nilai").textContent = bomba ? skor + " 🔥" : skor + "/" + jumlah;
+    $("#skor-label").textContent = bomba ? "api dipadam (daripada " + jumlah + " api)" : label;
+    $("#keputusan-mesej").textContent = (sesi.kumpulan === "kanak" ? MESEJ_KAT_KANAK : MESEJ_KAT)[sesi.kategori];
     ke("s-keputusan");
     if (sesi.kategori !== "gangsa") { bunyi.menang(); konfeti(1500); } else bunyi.betul();
   }
@@ -477,7 +619,9 @@
     return cacheImej[src];
   }
 
-  function hadiahTersedia(kat) { return hadiah.filter(function (h) { return h.kategori === kat && Number(h.stok) > 0; }); }
+  function hadiahTersedia(kat) {
+    return hadiah.filter(function (h) { return h.kategori === kat && (h.kumpulan || "dewasa") === sesi.kumpulan && Number(h.stok) > 0; });
+  }
 
   function sediaRoda() {
     var urutan = TERTIB[sesi.kategori] || TERTIB.gangsa;
@@ -495,7 +639,7 @@
     while (seg.length < 6) seg = seg.concat(senarai);
     if (seg.length > 12) seg = seg.slice(0, 12);
     roda.segmen = seg;
-    $("#roda-kategori").textContent = "Roda Hadiah · Kategori " + LABEL_KAT[kat].charAt(0) + LABEL_KAT[kat].slice(1).toLowerCase();
+    $("#roda-kategori").textContent = (sesi.kumpulan === "kanak" ? "Hadiah Cilik" : "Roda Hadiah") + " · Kategori " + LABEL_KAT[kat].charAt(0) + LABEL_KAT[kat].slice(1).toLowerCase();
     $("#btn-putar").disabled = false;
     $("#btn-putar").textContent = "PUTAR!";
     roda.sudut = 0;
@@ -681,7 +825,7 @@
   // ADMIN
   // ---------------------------------------------------------
   function bukaAdmin() { ke("s-admin"); paparTab("t-rekod"); }
-  $("#btn-admin-keluar").addEventListener("click", function () { $("#info-kuiz").textContent = "Jawab " + tetapan.bilanganSoalan + " soalan keselamatan"; tamatSesi(); });
+  $("#btn-admin-keluar").addEventListener("click", function () { kemaskiniInfo(); tamatSesi(); });
   $$(".tab").forEach(function (t) { t.addEventListener("click", function () { paparTab(t.getAttribute("data-tab")); }); });
 
   function paparTab(id) {
@@ -703,7 +847,7 @@
     var kat = { emas: 0, perak: 0, gangsa: 0 };
     rekod.forEach(function (r) { if (kat[r.kategori] != null) kat[r.kategori]++; });
     var baris = rekod.slice(-100).reverse().map(function (r) {
-      return "<tr><td>" + fmtTarikh(r.masa) + "<br><small>" + fmtMasa(r.masa) + "</small></td><td>" + esc(r.nama) + "</td><td>" + esc(r.cabaran) +
+      return "<tr><td>" + fmtTarikh(r.masa) + "<br><small>" + fmtMasa(r.masa) + "</small></td><td>" + (r.kumpulan === "kanak" ? "🎈 " : "") + esc(r.nama) + "</td><td>" + esc(r.cabaran) +
         "</td><td>" + r.skor + "/" + r.jumlah + "</td><td>" + labelKat(r.kategori) + "</td><td>" + esc(r.hadiah) + "</td><td>" + (r.hantar ? "✅" : "⏳") + "</td></tr>";
     }).join("");
     el.innerHTML =
@@ -733,9 +877,9 @@
 
   function barisRekod(r) {
     return [r.id, fmtTarikh(r.masa), fmtMasa(r.masa), r.nama, r.cabaran, r.skor + "/" + r.jumlah,
-      Math.round(r.jumlah ? r.skor / r.jumlah * 100 : 0), labelKat(r.kategori), r.hadiah, tetapan.namaPeranti];
+      Math.round(r.jumlah ? r.skor / r.jumlah * 100 : 0), labelKat(r.kategori), r.hadiah, tetapan.namaPeranti, r.kumpulan === "kanak" ? "Kanak-kanak" : "Dewasa"];
   }
-  var KEPALA_REKOD = ["ID", "Tarikh", "Masa", "Nama", "Cabaran", "Markah", "Peratus", "Kategori", "Hadiah", "Peranti"];
+  var KEPALA_REKOD = ["ID", "Tarikh", "Masa", "Nama", "Cabaran", "Markah", "Peratus", "Kategori", "Hadiah", "Peranti", "Kumpulan"];
 
   function eksportCSV() {
     if (!rekod.length) { mesej("Tiada rekod untuk dieksport"); return; }
@@ -783,18 +927,22 @@
   // ----- Tab Hadiah -----
   function tabHadiah() {
     var el = $("#t-hadiah");
-    var baris = hadiah.map(function (h, i) {
+    function barisH(h, i) {
       return '<tr data-i="' + i + '"><td><img src="' + esc(h.gambar) + '" alt=""></td>' +
         '<td><input class="h-nama" value="' + esc(h.nama) + '"></td>' +
         '<td><select class="h-kat"><option value="emas"' + (h.kategori === "emas" ? " selected" : "") + '>Emas</option><option value="perak"' + (h.kategori === "perak" ? " selected" : "") + '>Perak</option><option value="gangsa"' + (h.kategori === "gangsa" ? " selected" : "") + ">Gangsa</option></select></td>" +
         '<td><div class="stok-kawal"><button class="h-tolak">−</button><input class="h-stok" type="number" min="0" value="' + Number(h.stok) + '"><button class="h-tambah">+</button></div></td></tr>';
-    }).join("");
-    var ringkas = ["emas", "perak", "gangsa"].map(function (k) {
-      var n = hadiah.filter(function (h) { return h.kategori === k; }).reduce(function (s, h) { return s + Number(h.stok); }, 0);
-      return '<div class="stat"><b>' + n + "</b><span>Baki " + labelKat(k) + "</span></div>";
-    }).join("");
-    el.innerHTML = '<div class="statistik">' + ringkas + "</div>" +
-      '<h3>Senarai hadiah</h3><table class="jadual"><tr><th></th><th>Nama</th><th>Kategori</th><th>Stok</th></tr>' + baris + "</table>" +
+    }
+    function bahagian(kump, tajuk) {
+      var ringkas = ["emas", "perak", "gangsa"].map(function (k) {
+        var n = hadiah.filter(function (h) { return h.kategori === k && (h.kumpulan || "dewasa") === kump; }).reduce(function (s, h) { return s + Number(h.stok); }, 0);
+        return '<div class="stat"><b>' + n + "</b><span>Baki " + labelKat(k) + "</span></div>";
+      }).join("");
+      var baris = hadiah.map(function (h, i) { return (h.kumpulan || "dewasa") === kump ? barisH(h, i) : ""; }).join("");
+      return "<h3>" + tajuk + '</h3><div class="statistik">' + ringkas + "</div>" +
+        '<table class="jadual" style="margin-top:.8rem"><tr><th></th><th>Nama</th><th>Kategori</th><th>Stok</th></tr>' + baris + "</table>";
+    }
+    el.innerHTML = bahagian("dewasa", "🧑 Hadiah Dewasa") + bahagian("kanak", "🎈 Hadiah Kanak-kanak") +
       '<div class="admin-btn-baris"><button id="a-h-simpan" class="btn btn-hijau">💾 Simpan</button><button id="a-h-asal" class="btn btn-merah">↺ Set semula ke senarai asal</button></div>' +
       '<p class="kotak-info">Hadiah dengan stok 0 tidak akan muncul pada roda. Jika semua hadiah dalam satu kategori habis, peserta akan mendapat roda kategori lain. Untuk menambah hadiah baharu atau menukar gambar, kemas kini fail <b>js/data-hadiah.js</b>.</p>';
     $$("tr[data-i]", el).forEach(function (tr) {
@@ -829,6 +977,12 @@
       medan("bilanganSoalan", "Bilangan soalan kuiz", "number", "Bank soalan mempunyai " + BANK_SOALAN.length + " soalan") +
       medan("masaSoalan", "Masa setiap soalan (saat)", "number", "0 = tiada had masa") +
       medan("masaHazard", "Masa Hazard Hunt (saat)", "number") +
+      "<h3>Kanak-kanak</h3>" +
+      medan("bilanganSoalanKanak", "Bilangan soalan Kuiz Cilik", "number", "Bank soalan mempunyai " + BANK_SOALAN_KANAK.length + " soalan") +
+      medan("masaSoalanKanak", "Masa setiap soalan Kuiz Cilik (saat)", "number", "0 = tiada had masa") +
+      medan("masaApi", "Masa permainan Bomba Cilik (saat)", "number") +
+      medan("emasMinApi", "Bomba Cilik: Emas jika api dipadam (%)", "number", "Peratus api dipadam daripada semua api yang muncul") +
+      medan("perakMinApi", "Bomba Cilik: Perak jika api dipadam (%)", "number") +
       "<h3>Kategori hadiah (ikut peratus markah)</h3>" +
       medan("emasMin", "Emas: markah minimum (%)", "number", "Contoh: 100 = semua betul / semua bahaya dijumpai") +
       medan("perakMin", "Perak: markah minimum (%)", "number", "Contoh: 60 = 3/5 soalan. Di bawah nilai ini = Gangsa") +
@@ -849,6 +1003,8 @@
       });
       if (!tetapan.pin) tetapan.pin = "1234";
       tetapan.bilanganSoalan = Math.min(Math.max(1, tetapan.bilanganSoalan), BANK_SOALAN.length);
+      tetapan.bilanganSoalanKanak = Math.min(Math.max(1, tetapan.bilanganSoalanKanak), BANK_SOALAN_KANAK.length);
+      tetapan.masaApi = Math.max(15, tetapan.masaApi);
       simpanTetapan(); mesej("✅ Tetapan disimpan"); tabTetapan();
     });
     $("#a-t-uji").addEventListener("click", function () {
