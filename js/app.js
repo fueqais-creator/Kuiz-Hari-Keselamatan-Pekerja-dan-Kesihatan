@@ -57,7 +57,7 @@
       return baru;
     }
     var ada = {};
-    tersimpan.forEach(function (h) { ada[h.id] = true; if (!h.kumpulan) h.kumpulan = "dewasa"; });
+    tersimpan.forEach(function (h) { ada[h.id] = true; });
     HADIAH_ASAL.forEach(function (h) { if (!ada[h.id]) tersimpan.push(Object.assign({}, h)); });
     return tersimpan;
   }
@@ -627,7 +627,7 @@
   }
 
   function hadiahTersedia(kat) {
-    return hadiah.filter(function (h) { return h.kategori === kat && (h.kumpulan || "dewasa") === sesi.kumpulan && Number(h.stok) > 0; });
+    return hadiah.filter(function (h) { return h.kategori === kat && Number(h.stok) > 0; });
   }
 
   function sediaRoda() {
@@ -642,9 +642,9 @@
       paparHadiah(null);
       return;
     }
-    // Segmen: papar SEMUA hadiah kumpulan ini (yang masih ada stok) pada roda.
+    // Segmen: papar SEMUA hadiah (yang masih ada stok) pada roda. Dewasa & kanak-kanak berkongsi stok.
     // Hadiah yang dimenangi tetap dipilih daripada kategori markah peserta.
-    var seg = hadiah.filter(function (h) { return (h.kumpulan || "dewasa") === sesi.kumpulan && Number(h.stok) > 0; });
+    var seg = hadiah.filter(function (h) { return Number(h.stok) > 0; });
     if (!tetapan.rodaSemua) seg = senarai.slice();
     var asas = seg.slice();
     while (seg.length < 6) seg = seg.concat(asas);
@@ -949,16 +949,18 @@
         '<td><select class="h-kat"><option value="emas"' + (h.kategori === "emas" ? " selected" : "") + '>Emas</option><option value="perak"' + (h.kategori === "perak" ? " selected" : "") + '>Perak</option><option value="gangsa"' + (h.kategori === "gangsa" ? " selected" : "") + ">Gangsa</option></select></td>" +
         '<td><div class="stok-kawal"><button class="h-tolak">−</button><input class="h-stok" type="number" min="0" value="' + Number(h.stok) + '"><button class="h-tambah">+</button></div></td></tr>';
     }
-    function bahagian(kump, tajuk) {
+    function bahagian(tajuk) {
       var ringkas = ["emas", "perak", "gangsa"].map(function (k) {
-        var n = hadiah.filter(function (h) { return h.kategori === k && (h.kumpulan || "dewasa") === kump; }).reduce(function (s, h) { return s + Number(h.stok); }, 0);
+        var n = hadiah.filter(function (h) { return h.kategori === k; }).reduce(function (s, h) { return s + Number(h.stok); }, 0);
         return '<div class="stat"><b>' + n + "</b><span>Baki " + labelKat(k) + "</span></div>";
       }).join("");
-      var baris = hadiah.map(function (h, i) { return (h.kumpulan || "dewasa") === kump ? barisH(h, i) : ""; }).join("");
+      var baris = hadiah.map(barisH).join("");
+      var jumlah = hadiah.reduce(function (s, h) { return s + Number(h.stok); }, 0);
+      ringkas = '<div class="stat"><b>' + jumlah + "</b><span>Jumlah Baki</span></div>" + ringkas;
       return "<h3>" + tajuk + '</h3><div class="statistik">' + ringkas + "</div>" +
         '<table class="jadual" style="margin-top:.8rem"><tr><th></th><th>Nama</th><th>Kategori</th><th>Stok</th></tr>' + baris + "</table>";
     }
-    el.innerHTML = bahagian("dewasa", "🧑 Hadiah Dewasa") + bahagian("kanak", "🎈 Hadiah Kanak-kanak") +
+    el.innerHTML = bahagian("🎁 Hadiah (Dewasa &amp; Kanak-kanak berkongsi stok)") +
       '<div class="admin-btn-baris"><button id="a-h-simpan" class="btn btn-hijau">💾 Simpan</button><button id="a-h-asal" class="btn btn-merah">↺ Set semula ke senarai asal</button></div>' +
       '<p class="kotak-info">Hadiah dengan stok 0 tidak akan muncul pada roda. Jika semua hadiah dalam satu kategori habis, peserta akan mendapat roda kategori lain. Untuk menambah hadiah baharu atau menukar gambar, kemas kini fail <b>js/data-hadiah.js</b>.</p>';
     $$("tr[data-i]", el).forEach(function (tr) {

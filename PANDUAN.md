@@ -12,7 +12,7 @@ Aplikasi web untuk kiosk skrin sentuh menegak (Android 7.1.2, Chrome 116). Ia be
 | Hazard Hunt | 1 babak rawak. Ketik semua bahaya dalam had masa. |
 | Kuiz Cilik (kanak-kanak) | 5 soalan rawak daripada 20 soalan bergambar, 3 pilihan jawapan, tanpa had masa. |
 | Bomba Cilik (kanak-kanak) | Ketik 🔥 api yang muncul di tingkap bangunan dalam 45 saat. Ketik 🐱 atau 👦 akan menolak markah. |
-| Roda Hadiah | Semua peserta memutar roda. Kategori roda (Emas/Perak/Gangsa) ikut peratus markah. Dewasa dan kanak-kanak mempunyai **senarai hadiah berasingan**. |
+| Roda Hadiah | Semua peserta memutar roda. Kategori roda (Emas/Perak/Gangsa) ikut peratus markah. Dewasa dan kanak-kanak **berkongsi 80 unit hadiah yang sama** (No. 1–11) dan ikut kategori yang sama. |
 | Admin (PIN asal: **1234**) | Rekod, eksport CSV, hantar ke Google Sheets, stok hadiah, tetapan, alat koordinat. |
 
 Kategori (boleh diubah di Admin → Tetapan):
