@@ -1,6 +1,6 @@
 /* Service worker: simpan semua fail supaya app berjalan TANPA internet.
    Tukar VERSI setiap kali fail dikemas kini supaya kiosk memuat turun versi baharu. */
-var VERSI = "kkp-v6";
+var VERSI = "kkp-v7";
 var FAIL = [
   "./", "./index.html", "./manifest.webmanifest",
   "./css/style.css",
@@ -8,10 +8,7 @@ var FAIL = [
   "./assets/logo.png", "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/fonts/fredoka-latin-500-normal.woff2", "./assets/fonts/fredoka-latin-600-normal.woff2", "./assets/fonts/fredoka-latin-700-normal.woff2",
   "./assets/hazard/pejabat.svg", "./assets/hazard/stor.svg",
-  "./assets/hadiah/hadiah-1.svg", "./assets/hadiah/hadiah-2.svg", "./assets/hadiah/hadiah-3.svg", "./assets/hadiah/hadiah-4.svg", "./assets/hadiah/hadiah-5.svg", "./assets/hadiah/hadiah-6.svg", "./assets/hadiah/hadiah-7.svg", "./assets/hadiah/hadiah-8.svg", "./assets/hadiah/hadiah-9.svg", "./assets/hadiah/hadiah-10.svg", "./assets/hadiah/hadiah-11.svg",
-  "./assets/hadiah/botol-air.svg", "./assets/hadiah/bekas-makanan.svg", "./assets/hadiah/payung.svg",
-  "./assets/hadiah/mug.svg", "./assets/hadiah/beg-kain.svg", "./assets/hadiah/topi.svg",
-  "./assets/hadiah/pen.svg", "./assets/hadiah/rantai-kunci.svg", "./assets/hadiah/pelekat.svg"
+  "./assets/hadiah/hadiah-1.webp", "./assets/hadiah/hadiah-2.webp", "./assets/hadiah/hadiah-3.webp", "./assets/hadiah/hadiah-4.webp", "./assets/hadiah/hadiah-5.webp", "./assets/hadiah/hadiah-6.webp", "./assets/hadiah/hadiah-7.webp", "./assets/hadiah/hadiah-8.webp", "./assets/hadiah/hadiah-9.webp", "./assets/hadiah/hadiah-10.webp", "./assets/hadiah/hadiah-11.webp"
 ];
 
 self.addEventListener("install", function (e) {

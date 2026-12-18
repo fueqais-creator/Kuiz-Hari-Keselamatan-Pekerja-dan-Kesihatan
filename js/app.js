@@ -665,7 +665,8 @@
     cv.width = saiz; cv.height = saiz;
     var R = saiz / 2, n = roda.segmen.length, sudutSeg = Math.PI * 2 / n;
     ctx.clearRect(0, 0, saiz, saiz);
-    Promise.all(roda.segmen.map(function (h) { return imej(h.gambar); })).then(function (imejs) {
+    // Roda hanya papar NOMBOR hadiah; gambar hanya pada paparan hadiah selepas putaran.
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
       ctx.clearRect(0, 0, saiz, saiz);
       for (var i = 0; i < n; i++) {
         var a0 = -Math.PI / 2 + i * sudutSeg, a1 = a0 + sudutSeg, tengah = a0 + sudutSeg / 2;
@@ -676,20 +677,22 @@
         ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = saiz * 0.006; ctx.stroke();
         ctx.save();
         ctx.translate(R, R); ctx.rotate(tengah);
-        // gambar hadiah
-        var im = imejs[i], s = Math.min(R * 0.3, R * sudutSeg * 0.55);
-        ctx.save(); ctx.translate(R * 0.74, 0); ctx.rotate(Math.PI / 2);
-        ctx.beginPath(); ctx.arc(0, 0, s * 0.62, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.fill();
-        if (im) ctx.drawImage(im, -s / 2, -s / 2, s, s);
-        ctx.restore();
         // nama hadiah
         ctx.fillStyle = "#fff"; ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = saiz * 0.008;
         var nm = String(roda.segmen[i].no || roda.segmen[i].nama), pendek = nm.length <= 3;
-        var fs = Math.round(saiz * (pendek ? 0.075 : n > 8 ? 0.032 : 0.038)), ruang = R * 0.36;
+        var fs = Math.round(saiz * (pendek ? Math.min(0.1, 0.9 / n) : n > 8 ? 0.032 : 0.038)), ruang = R * 0.5;
         ctx.font = "700 " + fs + "px Fredoka, Arial, sans-serif";
         while (ctx.measureText(nm).width > ruang && fs > saiz * 0.018) { fs--; ctx.font = "700 " + fs + "px Fredoka, Arial, sans-serif"; }
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.strokeText(nm, R * 0.43, 0); ctx.fillText(nm, R * 0.43, 0);
+        var xT = pendek ? R * 0.68 : R * 0.55;
+        ctx.save(); ctx.translate(xT, 0); if (pendek) ctx.rotate(Math.PI / 2);
+        ctx.strokeText(nm, 0, 0); ctx.fillText(nm, 0, 0);
+        if (nm === "6" || nm === "9") { // garis bawah supaya 6 dan 9 tidak tertukar
+          var gw = ctx.measureText(nm).width * 0.9, gy = fs * 0.5;
+          ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.fillRect(-gw / 2 - 2, gy - 2, gw + 4, fs * 0.1 + 4);
+          ctx.fillStyle = "#fff"; ctx.fillRect(-gw / 2, gy, gw, fs * 0.1);
+        }
+        ctx.restore();
         ctx.restore();
       }
       // Titik lampu di tepi

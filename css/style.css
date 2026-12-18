@@ -279,7 +279,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .sinar { position: absolute !important; left: 50%; top: 38%; width: 160%; aspect-ratio: 1; transform: translate(-50%,-50%); background: repeating-conic-gradient(rgba(255,204,0,.18) 0 10deg, transparent 10deg 20deg); border-radius: 50%; animation: pusing 12s linear infinite; }
 @keyframes pusing { to { transform: translate(-50%,-50%) rotate(360deg); } }
 .tahniah { font-size: 5rem; margin: 0; color: var(--kuning); text-shadow: 0 .5rem 0 var(--merah-gelap); letter-spacing: .04em; }
-#hadiah-img { width: 20rem; height: 20rem; object-fit: contain; margin: 1rem auto; display: block; filter: drop-shadow(0 1rem 1rem rgba(0,0,0,.4)); animation: lantun 2.4s ease-in-out infinite; }
+#hadiah-img { width: 26rem; height: 26rem; object-fit: contain; margin: 1rem auto; display: block; filter: drop-shadow(0 1rem 1rem rgba(0,0,0,.4)); animation: lantun 2.4s ease-in-out infinite; }
 .hadiah-nama { font-size: 3.2rem; font-weight: 700; margin: .5rem 0; }
 .terima-kasih { font-size: 1.9rem; margin: 1rem 0 .3rem; }
 .dua-btn { display: flex; gap: 1.2rem; margin-top: 2rem; }
